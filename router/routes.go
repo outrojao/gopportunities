@@ -15,5 +15,29 @@ func initializeRoutes(router *gin.Engine) {
 				"message": "GET opening",
 			})
 		})
+
+		api.POST("/opening", func(c *gin.Context) {
+			c.JSON(http.StatusOK, gin.H{
+				"message": "POST opening",
+			})
+		})
+
+		api.DELETE("/opening", func(c *gin.Context) {
+			c.JSON(http.StatusOK, gin.H{
+				"message": "DELETE opening",
+			})
+		})
+
+		api.PUT("/opening", func(c *gin.Context) {
+			c.JSON(http.StatusOK, gin.H{
+				"message": "PUT opening",
+			})
+		})
+
+		api.GET("/openings", func(c *gin.Context) {
+			c.JSON(http.StatusOK, gin.H{
+				"message": "GET openings",
+			})
+		})
 	}
 }
