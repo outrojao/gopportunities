@@ -7,6 +7,8 @@ import (
 )
 
 func initializeRoutes(router *gin.Engine) {
+	// Inicializa os handlers
+	handler.InitializeHandler()
 	// Grupo de rotas para a API com prefixo /api/v1
 	api := router.Group("/api/v1")
 	{
