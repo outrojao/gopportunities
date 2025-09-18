@@ -1,7 +1,7 @@
 package config
 
 import (
-	"errors"
+	"fmt"
 
 	"gorm.io/gorm"
 )
@@ -12,10 +12,22 @@ var (
 )
 
 func Init() error {
-	return errors.New("Função Init não implementada")
+	var err error
+
+	//Inicializando sqlite
+	db, err = InitializeSQLite()
+	if err != nil {
+		return fmt.Errorf("falha ao inicializar SQLite: %v", err)
+	}
+
+	return nil
 }
 
-func GetLogger(p string) (logger *Logger) {
+func GetSQLite() *gorm.DB {
+	return db
+}
+
+func GetLogger(p string) *Logger {
 	logger = NewLogger(p)
-	return
+	return logger
 }
